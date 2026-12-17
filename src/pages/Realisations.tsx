@@ -152,7 +152,12 @@ const Realisations = () => {
           {REALISATIONS.map((r, i) => (
             <RealisationCard
               key={r.slug}
-              r={{ ...r, image: (r.articleSlug && covers[r.articleSlug]) || r.image }}
+              r={{
+                ...r,
+                image:
+                  (!r.keepImage && r.articleSlug && covers[r.articleSlug]) ||
+                  r.image,
+              }}
               index={i}
             />
           ))}

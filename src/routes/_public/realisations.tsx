@@ -24,16 +24,20 @@ export const Route = createFileRoute("/_public/realisations")({
     }
     return { covers };
   },
-  head: ({ loaderData }) =>
-    seoHead({
+  head: ({ loaderData }) => {
+    const first = REALISATIONS[0];
+    // Bundled images have a relative URL; og:image needs an absolute one.
+    const firstImage =
+      (!first?.keepImage &&
+        first?.articleSlug &&
+        loaderData?.covers[first.articleSlug]) ||
+      first?.image;
+    return seoHead({
       title: "Réalisations drone en Corse",
       description:
         "Nos missions drone en Corse, chiffres à l'appui : toitures de la CAB à Bastia, centrale solaire Tenergie, fixation amiante à Canari avec Térélian (Vinci).",
       canonicalPath: "/realisations",
-      ogImage:
-        (REALISATIONS[0]?.articleSlug &&
-          loaderData?.covers[REALISATIONS[0].articleSlug]) ||
-        REALISATIONS[0]?.image,
+      ogImage: firstImage && new URL(firstImage, SITE_URL).href,
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -52,6 +56,7 @@ export const Route = createFileRoute("/_public/realisations")({
           })),
         },
       },
-    }),
+    });
+  },
   component: Realisations,
 });

@@ -1,4 +1,6 @@
 import type { PoleKey } from "@/lib/poles";
+import cabCentreTechnique from "@/assets/realisations/cab-centre-technique.webp";
+import cosecPanneaux from "@/assets/realisations/cosec-arinella-panneaux-solaires.webp";
 import spectraThermique from "@/assets/tools/spectra-thermique.webp";
 
 export interface RealisationFigure {
@@ -19,6 +21,8 @@ export interface Realisation {
   figures: RealisationFigure[];
   image: string;
   imageAlt: string;
+  // Keep `image` even when the linked article has its own cover.
+  keepImage?: boolean;
   // Blog write-up. Optional: a mission can be listed before its article is published.
   articleSlug?: string;
 }
@@ -28,6 +32,26 @@ const STORAGE =
 
 // Most recent first. Each entry links to its full write-up on the blog.
 export const REALISATIONS: Realisation[] = [
+  {
+    slug: "cosec-arinella-nettoyage-panneaux-solaires",
+    client: "Communauté d'Agglomération de Bastia",
+    location: "Bastia",
+    date: "Novembre 2026",
+    pole: "nettoyage",
+    service: "Nettoyage de panneaux solaires",
+    serviceHref: "/pole/nettoyage/panneaux-solaires",
+    title: "Les panneaux solaires du COSEC de l'Arinella nettoyés par drone",
+    summary:
+      "Après l'inspection des toitures à l'été 2026, la CAB nous a confié le nettoyage du champ photovoltaïque et des vitrages de cet équipement sportif. Le drone est alimenté en eau depuis le sol : personne ne marche sur les modules, et le bâtiment est traité secteur par secteur.",
+    figures: [
+      { value: "2", label: "surfaces : panneaux et vitrages" },
+      { value: "3", label: "secteurs traités l'un après l'autre" },
+      { value: "0", label: "nacelle ni échafaudage" },
+    ],
+    image: cosecPanneaux,
+    imageAlt:
+      "Toiture photovoltaïque du COSEC de l'Arinella à Bastia, vue par drone",
+  },
   {
     slug: "cab-inspection-toitures",
     client: "Communauté d'Agglomération de Bastia",
@@ -44,8 +68,11 @@ export const REALISATIONS: Realisation[] = [
       { value: "1", label: "journée sur site" },
       { value: "3D", label: "modèle livré sur Axio" },
     ],
-    image: `${STORAGE}/covers/028313bb-6839-4531-9ec4-21d6278ac038/096489b2-ea08-40d1-bf0e-0eb85073133d.webp`,
-    imageAlt: "Inspection de toiture par drone pour la CAB à Bastia",
+    image: cabCentreTechnique,
+    imageAlt:
+      "Nouveau centre technique de la Communauté d'Agglomération de Bastia, vu par drone",
+    // The article cover shows the COSEC, already pictured in the entry above.
+    keepImage: true,
     articleSlug: "inspection-toiture-drone-cab-bastia",
   },
   {
