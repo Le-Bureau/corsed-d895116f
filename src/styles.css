@@ -1313,10 +1313,18 @@ html.lenis body {
   font-style: italic;
   line-height: 1.5;
 }
+/* The text column sits right of the TOC, so a wide figure only grows into the
+   right-hand margin, keeping 32px from the viewport edge. Below 1180px there is
+   no room left: it stays at text width. */
 .blog-scope .article-content figure.wide {
-  margin-left: calc(-1 * ((100vw - 100%) / 2 - 32px));
-  margin-right: calc(-1 * ((100vw - 100%) / 2 - 32px));
+  margin-left: 0;
+  margin-right: 0;
   max-width: 980px;
+}
+@media (min-width: 1180px) {
+  .blog-scope .article-content figure.wide {
+    margin-right: calc(-1 * min(300px, (100vw - 1100px) / 2 + 72px));
+  }
 }
 .blog-scope .article-content figure.wide img { border-radius: 16px; }
 .blog-scope .article-content .image-grid {
