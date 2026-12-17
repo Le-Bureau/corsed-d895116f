@@ -1,4 +1,5 @@
 import type { PoleKey } from "@/lib/poles";
+import barrageBarchetta from "@/assets/realisations/barrage-barchetta-modele-3d.webp";
 import cabCentreTechnique from "@/assets/realisations/cab-centre-technique.webp";
 import cosecPanneaux from "@/assets/realisations/cosec-arinella-panneaux-solaires.webp";
 import spectraThermique from "@/assets/tools/spectra-thermique.webp";
@@ -33,6 +34,26 @@ const STORAGE =
 // Most recent first. Each entry links to its full write-up on the blog.
 export const REALISATIONS: Realisation[] = [
   {
+    slug: "barrage-barchetta-photogrammetrie",
+    client: "Barrage de Barchetta",
+    location: "Barchetta, Haute-Corse",
+    date: "Novembre 2026",
+    pole: "diagnostic",
+    service: "Photogrammétrie",
+    serviceHref: "/pole/diagnostic/photogrammetrie",
+    title: "Le barrage de Barchetta modélisé en 3D par drone",
+    summary:
+      "Relevé photogrammétrique de l'ouvrage et de ses abords : un vol à la verticale, un vol en oblique, puis des prises de vue manuelles au plus près des détails. Les photos sont assemblées en un modèle 3D texturé du barrage, des berges et du lit de la rivière.",
+    figures: [
+      { value: "476", label: "photos prises" },
+      { value: "3", label: "vols complémentaires" },
+      { value: "20 min", label: "de prise de vue" },
+    ],
+    image: barrageBarchetta,
+    imageAlt:
+      "Modèle 3D du barrage de Barchetta et de ses berges, reconstruit à partir de photos prises par drone",
+  },
+  {
     slug: "cosec-arinella-nettoyage-panneaux-solaires",
     client: "Communauté d'Agglomération de Bastia",
     location: "Bastia",
@@ -42,10 +63,10 @@ export const REALISATIONS: Realisation[] = [
     serviceHref: "/pole/nettoyage/panneaux-solaires",
     title: "Les panneaux solaires du COSEC de l'Arinella nettoyés par drone",
     summary:
-      "Après l'inspection des toitures à l'été 2026, la CAB nous a confié le nettoyage du champ photovoltaïque et des vitrages de cet équipement sportif. Le drone est alimenté en eau depuis le sol : personne ne marche sur les modules, et le bâtiment est traité secteur par secteur.",
+      "Après l'inspection des toitures à l'été 2026, la CAB nous a confié le nettoyage du champ photovoltaïque et des vitrages de cet équipement sportif. Le drone est alimenté en eau depuis le sol : personne ne marche sur les modules, et le bâtiment reste ouvert.",
     figures: [
+      { value: "900 m²", label: "de panneaux solaires" },
       { value: "2", label: "surfaces : panneaux et vitrages" },
-      { value: "3", label: "secteurs traités l'un après l'autre" },
       { value: "0", label: "nacelle ni échafaudage" },
     ],
     image: cosecPanneaux,
