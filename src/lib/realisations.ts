@@ -94,9 +94,8 @@ export const REALISATIONS: Realisation[] = [
     // Fallback until the article has its own cover image.
     image: spectraThermique,
     imageAlt: "Orthomosaïque thermique d'une centrale photovoltaïque au sol dans Spectra",
-    // Article still in draft: add
-    // articleSlug: "inspection-thermique-centrale-photovoltaique-tenergie-propriano"
-    // once it is published.
+    articleSlug:
+      "inspection-thermique-centrale-photovoltaique-tenergie-propriano",
   },
   {
     slug: "canari-fixation-amiante",
