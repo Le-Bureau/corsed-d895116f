@@ -72,6 +72,7 @@ export const REALISATIONS: Realisation[] = [
     image: cosecPanneaux,
     imageAlt:
       "Toiture photovoltaïque du COSEC de l'Arinella à Bastia, vue par drone",
+    articleSlug: "nettoyage-panneaux-solaires-drone-cosec-arinella-bastia",
   },
   {
     slug: "cab-inspection-toitures",
